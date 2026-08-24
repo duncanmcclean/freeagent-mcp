@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/duncan/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Users/duncan/Code/SideProjects/freeagent-mcp/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

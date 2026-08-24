@@ -1,0 +1,37 @@
+{
+    "transactions": [
+        {
+            "url": "https://api.freeagent.com/v2/accounting/transactions/201",
+            "dated_on": "2026-02-03",
+            "description": "Stripe payout",
+            "category": "https://api.freeagent.com/v2/categories/750",
+            "category_name": "Business Current Account",
+            "nominal_code": "750-1",
+            "debit_value": "1250.0",
+            "source_item_url": "https://api.freeagent.com/v2/bank_transaction_explanations/61",
+            "foreign_currency_data": {}
+        },
+        {
+            "url": "https://api.freeagent.com/v2/accounting/transactions/202",
+            "dated_on": "2026-01-20",
+            "description": "Software subscription - JetBrains",
+            "category": "https://api.freeagent.com/v2/categories/365",
+            "category_name": "Software",
+            "nominal_code": "365",
+            "debit_value": "19.99",
+            "source_item_url": "https://api.freeagent.com/v2/bank_transaction_explanations/62",
+            "foreign_currency_data": {}
+        },
+        {
+            "url": "https://api.freeagent.com/v2/accounting/transactions/203",
+            "dated_on": "2026-01-05",
+            "description": "Accountancy fees",
+            "category": "https://api.freeagent.com/v2/categories/251",
+            "category_name": "Accountancy Fees",
+            "nominal_code": "251",
+            "debit_value": "150.0",
+            "source_item_url": "https://api.freeagent.com/v2/bills/9",
+            "foreign_currency_data": {}
+        }
+    ]
+}

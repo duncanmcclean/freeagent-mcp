@@ -1,0 +1,23 @@
+{
+    "journal_sets": [
+        {
+            "url": "https://api.freeagent.com/v2/journal_sets/12",
+            "dated_on": "2025-12-01",
+            "description": "Final dividend 2025",
+            "journal_entries": [
+                {
+                    "url": "https://api.freeagent.com/v2/journal_entries/30",
+                    "category": "https://api.freeagent.com/v2/categories/907",
+                    "description": "Final dividend voted to director",
+                    "debit_value": "-3000.0"
+                },
+                {
+                    "url": "https://api.freeagent.com/v2/journal_entries/31",
+                    "category": "https://api.freeagent.com/v2/categories/920",
+                    "description": "Dividends",
+                    "debit_value": "3000.0"
+                }
+            ]
+        }
+    ]
+}

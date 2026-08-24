@@ -1,0 +1,37 @@
+{
+    "transactions": [
+        {
+            "url": "https://api.freeagent.com/v2/accounting/transactions/101",
+            "dated_on": "2026-01-15",
+            "description": "Directors loan repayment",
+            "category": "https://api.freeagent.com/v2/categories/907",
+            "category_name": "Directors Loan Account",
+            "nominal_code": "907-1",
+            "debit_value": "800.0",
+            "source_item_url": "https://api.freeagent.com/v2/bank_transaction_explanations/55",
+            "foreign_currency_data": {}
+        },
+        {
+            "url": "https://api.freeagent.com/v2/accounting/transactions/102",
+            "dated_on": "2025-12-01",
+            "description": "Final dividend voted to director",
+            "category": "https://api.freeagent.com/v2/categories/907",
+            "category_name": "Directors Loan Account",
+            "nominal_code": "907-1",
+            "debit_value": "-3000.0",
+            "source_item_url": "https://api.freeagent.com/v2/journal_sets/12",
+            "foreign_currency_data": {}
+        },
+        {
+            "url": "https://api.freeagent.com/v2/accounting/transactions/103",
+            "dated_on": "2025-10-10",
+            "description": "Equipment paid for personally",
+            "category": "https://api.freeagent.com/v2/categories/907",
+            "category_name": "Directors Loan Account",
+            "nominal_code": "907-1",
+            "debit_value": "-2000.0",
+            "source_item_url": "https://api.freeagent.com/v2/bank_transaction_explanations/44",
+            "foreign_currency_data": {}
+        }
+    ]
+}

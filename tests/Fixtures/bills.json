@@ -1,0 +1,14 @@
+{
+    "bills": [
+        {
+            "url": "https://api.freeagent.com/v2/bills/9",
+            "reference": "ACC-2026-01",
+            "dated_on": "2026-01-05",
+            "due_on": "2026-02-05",
+            "status": "Paid",
+            "total_value": "150.0",
+            "currency": "GBP",
+            "contact": "https://api.freeagent.com/v2/contacts/3"
+        }
+    ]
+}

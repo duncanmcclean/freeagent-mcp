@@ -1,10 +1,8 @@
 # FreeAgent MCP
 
 > [!WARNING]
-> This project has been completely vibe coded. It hasn't been manually tested, and it
-> hasn't been manually written. Things might not work. It's just something I built for
-> myself — you're welcome to use it, but I won't be fixing any bugs that get reported.
-> Feel free to open PRs though.
+> This project is 100% vibe coded. I haven't tested everything or looked at the code.
+> Things might not work. Use at your own risk.
 
 A local, **read-only** MCP server that exposes FreeAgent accounting data to AI clients
 (Claude Desktop, the ChatGPT desktop app, or anything else that speaks MCP over stdio),

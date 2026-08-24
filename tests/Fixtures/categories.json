@@ -1,0 +1,57 @@
+{
+    "income_categories": [
+        {
+            "url": "https://api.freeagent.com/v2/categories/001",
+            "description": "Sales",
+            "nominal_code": "001",
+            "display_nominal_code": "001",
+            "auto_sales_tax_rate": "Standard rate"
+        }
+    ],
+    "cost_of_sales_categories": [
+        {
+            "url": "https://api.freeagent.com/v2/categories/101",
+            "description": "Cost of Sales",
+            "nominal_code": "101",
+            "display_nominal_code": "101",
+            "allowable_for_tax": true,
+            "auto_sales_tax_rate": "Standard rate"
+        }
+    ],
+    "admin_expenses_categories": [
+        {
+            "url": "https://api.freeagent.com/v2/categories/285",
+            "description": "Accommodation and Meals",
+            "nominal_code": "285",
+            "display_nominal_code": "285",
+            "allowable_for_tax": true,
+            "tax_reporting_name": "Travel and subsistence expenses",
+            "auto_sales_tax_rate": "Standard rate"
+        },
+        {
+            "url": "https://api.freeagent.com/v2/categories/365",
+            "description": "Software",
+            "nominal_code": "365",
+            "display_nominal_code": "365",
+            "allowable_for_tax": true,
+            "tax_reporting_name": "Administrative expenses",
+            "auto_sales_tax_rate": "Standard rate"
+        }
+    ],
+    "general_categories": [
+        {
+            "url": "https://api.freeagent.com/v2/categories/750-1",
+            "description": "Business Current Account",
+            "nominal_code": "750-98765",
+            "display_nominal_code": "750-1",
+            "bank_account": "https://api.freeagent.com/v2/bank_accounts/98765"
+        },
+        {
+            "url": "https://api.freeagent.com/v2/categories/907-1",
+            "description": "Directors Loan Account",
+            "nominal_code": "907-54321",
+            "display_nominal_code": "907-1",
+            "user": "https://api.freeagent.com/v2/users/1"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "users": [
+        {
+            "url": "https://api.freeagent.com/v2/users/1",
+            "first_name": "Duncan",
+            "last_name": "McClean",
+            "email": "duncan@doublethree.digital",
+            "role": "Director",
+            "permission_level": 8
+        }
+    ]
+}

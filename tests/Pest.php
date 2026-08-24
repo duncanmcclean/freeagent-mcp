@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\FreeAgentToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +45,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function authenticateFreeAgent(): void
 {
-    // ..
+    FreeAgentToken::query()->create([
+        'access_token' => 'valid-token',
+        'refresh_token' => 'refresh-token',
+        'expires_at' => now()->addHour(),
+    ]);
+}
+
+function freeAgentFixture(string $name): array
+{
+    return json_decode(file_get_contents(__DIR__.'/Fixtures/'.$name.'.json'), true);
 }

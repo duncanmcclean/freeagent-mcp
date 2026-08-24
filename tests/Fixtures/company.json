@@ -1,0 +1,15 @@
+{
+    "company": {
+        "url": "https://api.freeagent.com/v2/company",
+        "name": "Double Three Digital Ltd",
+        "subdomain": "doublethree",
+        "type": "UkLimitedCompany",
+        "currency": "GBP",
+        "mileage_units": "miles",
+        "company_start_date": "2020-09-01",
+        "freeagent_start_date": "2020-09-01",
+        "first_accounting_year_end": "2021-08-30",
+        "company_registration_number": "12345678",
+        "sales_tax_registration_status": "Registered"
+    }
+}

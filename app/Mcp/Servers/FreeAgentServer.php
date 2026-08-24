@@ -2,6 +2,12 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Tools\GetBalanceSheet;
+use App\Mcp\Tools\GetCashflow;
+use App\Mcp\Tools\GetCompanyContext;
+use App\Mcp\Tools\GetProfitAndLoss;
+use App\Mcp\Tools\GetTrialBalance;
+use App\Mcp\Tools\ListCategories;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
@@ -13,7 +19,12 @@ use Laravel\Mcp\Server\Attributes\Version;
 class FreeAgentServer extends Server
 {
     protected array $tools = [
-        //
+        GetCompanyContext::class,
+        ListCategories::class,
+        GetBalanceSheet::class,
+        GetTrialBalance::class,
+        GetProfitAndLoss::class,
+        GetCashflow::class,
     ];
 
     protected array $resources = [

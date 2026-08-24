@@ -1,0 +1,34 @@
+{
+    "trial_balance_summary": [
+        {
+            "category": "https://api.freeagent.com/v2/categories/001",
+            "nominal_code": "001",
+            "display_nominal_code": "001",
+            "name": "Sales",
+            "total": "-48000.00"
+        },
+        {
+            "category": "https://api.freeagent.com/v2/categories/365",
+            "nominal_code": "365",
+            "display_nominal_code": "365",
+            "name": "Software",
+            "total": "1450.75"
+        },
+        {
+            "category": "https://api.freeagent.com/v2/categories/750",
+            "nominal_code": "750-98765",
+            "display_nominal_code": "750-1",
+            "name": "Business Current Account",
+            "total": "18250.00",
+            "bank_account": "https://api.freeagent.com/v2/bank_accounts/98765"
+        },
+        {
+            "category": "https://api.freeagent.com/v2/categories/907",
+            "nominal_code": "907-54321",
+            "display_nominal_code": "907-1",
+            "name": "Directors Loan Account",
+            "total": "-4200.00",
+            "user": "https://api.freeagent.com/v2/users/1"
+        }
+    ]
+}

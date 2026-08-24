@@ -1,0 +1,58 @@
+{
+    "balance_sheet": {
+        "accounting_period_start_date": "2025-08-31",
+        "as_at_date": "2026-03-31",
+        "currency": "GBP",
+        "capital_assets": {
+            "accounts": [
+                {
+                    "name": "Computer Equipment",
+                    "nominal_code": "601",
+                    "total_debit_value": 2400
+                }
+            ],
+            "net_book_value": 2400
+        },
+        "current_assets": {
+            "accounts": [
+                {
+                    "name": "Business Current Account",
+                    "nominal_code": "750-1",
+                    "total_debit_value": 18250
+                },
+                {
+                    "name": "Debtors",
+                    "nominal_code": "710",
+                    "total_debit_value": 5400
+                }
+            ]
+        },
+        "current_liabilities": {
+            "accounts": [
+                {
+                    "name": "Corporation Tax",
+                    "nominal_code": "820",
+                    "total_debit_value": -6100
+                },
+                {
+                    "name": "Directors Loan Account",
+                    "nominal_code": "907-1",
+                    "total_debit_value": -4200
+                }
+            ]
+        },
+        "net_current_assets": 13350,
+        "total_assets": 15750,
+        "owners_equity": {
+            "accounts": [
+                {
+                    "name": "Share Capital",
+                    "nominal_code": "901",
+                    "total_debit_value": -100
+                }
+            ],
+            "retained_profit": -15650
+        },
+        "total_owners_equity": -15750
+    }
+}

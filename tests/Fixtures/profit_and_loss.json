@@ -1,0 +1,26 @@
+{
+    "profit_and_loss_summary": {
+        "from": "2025-08-31",
+        "to": "2026-03-31",
+        "income": "48000",
+        "expenses": "13500",
+        "operating_profit": "34500",
+        "less": [
+            {
+                "title": "Corp. Tax",
+                "total": "6100"
+            },
+            {
+                "title": "Dividends",
+                "total": "12000"
+            },
+            {
+                "title": "Adjustments",
+                "total": "0"
+            }
+        ],
+        "retained_profit": "16400",
+        "retained_profit_brought_forward": "15650",
+        "retained_profit_carried_forward": "32050"
+    }
+}

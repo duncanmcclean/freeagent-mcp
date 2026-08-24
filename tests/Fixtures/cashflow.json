@@ -1,0 +1,23 @@
+{
+    "cashflow": {
+        "from": "2026-01-01",
+        "to": "2026-03-31",
+        "incoming": {
+            "total": "18500.50",
+            "months": [
+                { "month": 1, "year": 2026, "total": "6000.00" },
+                { "month": 2, "year": 2026, "total": "6500.50" },
+                { "month": 3, "year": 2026, "total": "6000.00" }
+            ]
+        },
+        "outgoing": {
+            "total": "9200.25",
+            "months": [
+                { "month": 1, "year": 2026, "total": "3000.00" },
+                { "month": 2, "year": 2026, "total": "3100.25" },
+                { "month": 3, "year": 2026, "total": "3100.00" }
+            ]
+        },
+        "balance": "9300.25"
+    }
+}

@@ -35,7 +35,7 @@ class FreeAgent
         for ($page = 1; $page <= $maxPages; $page++) {
             $response = $this->fetch($path, [...$query, 'page' => $page, 'per_page' => 100], $cacheTtl);
 
-            $records = [...$records, ...$this->recordsFrom($response['json'])];
+            $records = [...$records, ...self::recordsIn($response['json'])];
             $total = $response['total'] ?? $total;
             $hasMore = str_contains($response['link'] ?? '', 'rel="next"');
 
@@ -121,7 +121,7 @@ class FreeAgent
         return 500 * (2 ** ($attempt - 1));
     }
 
-    private function recordsFrom(array $json): array
+    public static function recordsIn(array $json): array
     {
         foreach ($json as $value) {
             if (is_array($value) && array_is_list($value)) {

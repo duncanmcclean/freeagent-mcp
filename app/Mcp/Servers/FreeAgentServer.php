@@ -7,8 +7,10 @@ use App\Mcp\Tools\GetBalanceSheet;
 use App\Mcp\Tools\GetCashflow;
 use App\Mcp\Tools\GetCompanyContext;
 use App\Mcp\Tools\GetProfitAndLoss;
+use App\Mcp\Tools\GetRecord;
 use App\Mcp\Tools\GetTrialBalance;
 use App\Mcp\Tools\ListCategories;
+use App\Mcp\Tools\ListRecords;
 use App\Mcp\Tools\SearchTransactions;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
@@ -29,6 +31,8 @@ class FreeAgentServer extends Server
         GetCashflow::class,
         ExplainCategory::class,
         SearchTransactions::class,
+        ListRecords::class,
+        GetRecord::class,
     ];
 
     protected array $resources = [

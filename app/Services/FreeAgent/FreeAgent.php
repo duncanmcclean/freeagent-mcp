@@ -47,6 +47,17 @@ class FreeAgent
         return new PaginatedResult($records, $hasMore, $total);
     }
 
+    public function page(string $path, array $query = [], int $page = 1, int $perPage = 50, int $cacheTtl = self::TRANSACTION_TTL): PaginatedResult
+    {
+        $response = $this->fetch($path, [...$query, 'page' => $page, 'per_page' => $perPage], $cacheTtl);
+
+        return new PaginatedResult(
+            self::recordsIn($response['json']),
+            str_contains($response['link'] ?? '', 'rel="next"'),
+            $response['total'],
+        );
+    }
+
     public function __call(string $method, array $arguments): never
     {
         throw ReadOnlyViolationException::forMethod($method);

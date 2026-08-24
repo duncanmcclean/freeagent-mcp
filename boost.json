@@ -12,6 +12,7 @@
     "skills": [
         "infer-conventions",
         "laravel-best-practices",
+        "mcp-development",
         "pest-testing",
         "tailwindcss-development"
     ]

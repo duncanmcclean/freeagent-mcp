@@ -1,58 +1,108 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FreeAgent MCP
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A local, **read-only** MCP server that exposes FreeAgent accounting data to AI clients
+(Claude Desktop, the ChatGPT desktop app, or anything else that speaks MCP over stdio),
+so you can ask questions like *"why is there £4,200 sitting in nominal code 907?"* and
+have the model drill down into the underlying transactions.
 
-## About Laravel
+Read-only is enforced at the HTTP client layer: the client exposes a `get()` method and
+nothing else — any attempt to call another verb throws. Every tool is annotated
+read-only and idempotent. There is no code path that can modify accounting data, and the
+VAT filing / MTD submission endpoints are not touched at all.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Setup
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. Install and migrate:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+    ```sh
+    composer install
+    cp .env.example .env
+    php artisan key:generate
+    php artisan migrate
+    ```
 
-## Learning Laravel
+2. Register an OAuth app on the [FreeAgent Developer Dashboard](https://dev.freeagent.com)
+   (any redirect URI is fine — `http://localhost` is the default here), then add the keys
+   to `.env`:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+    ```dotenv
+    FREEAGENT_CLIENT_ID=your-client-id
+    FREEAGENT_CLIENT_SECRET=your-client-secret
+    FREEAGENT_SANDBOX=false
+    ```
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3. Authenticate:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+    ```sh
+    php artisan freeagent:auth
+    ```
 
-## Agentic Development
+    Open the printed URL, approve the app, then paste the URL you're redirected to back
+    into the terminal. Tokens are stored (encrypted) in SQLite and refreshed
+    automatically from then on.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+4. Check it worked:
 
-```bash
-composer require laravel/boost --dev
+    ```sh
+    php artisan freeagent:status
+    ```
 
-php artisan boost:install
+## Claude Desktop
+
+Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
+
+```json
+{
+    "mcpServers": {
+        "freeagent": {
+            "command": "php",
+            "args": ["/absolute/path/to/freeagent-mcp/artisan", "mcp:start", "freeagent"]
+        }
+    }
+}
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## ChatGPT desktop app
 
-## Contributing
+Add to `~/.codex/config.toml` (or via Settings → MCP servers → Add server → STDIO):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```toml
+[mcp_servers.freeagent]
+command = "php"
+args = ["/absolute/path/to/freeagent-mcp/artisan", "mcp:start", "freeagent"]
+cwd = "/absolute/path/to/freeagent-mcp"
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+default_tools_approval_mode = "writes"
+```
 
-## Code of Conduct
+`writes` mode auto-approves read-only tools and prompts for anything else — since every
+tool here is marked read-only, that means no prompts, with a hard backstop. Note this
+only works in the ChatGPT **desktop app**; ChatGPT web won't see it.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Tools
 
-## Security Vulnerabilities
+| Tool | What it does |
+| --- | --- |
+| `get_company_context` | Company details, fiscal year end, currency, users and the FreeAgent subdomain. Cheap orientation call. |
+| `list_categories` | The full chart of accounts with nominal codes, including bank account and user sub-accounts. Optional search. |
+| `get_balance_sheet` | Balance sheet as at a date, or the opening balances. |
+| `get_trial_balance` | Trial balance summary for a date range, or the opening balances. |
+| `get_profit_and_loss` | P&L summary for a date range: income, expenses, deductions, retained profit. |
+| `get_cashflow` | Cash in/out by month with the net balance. |
+| `explain_category` | Every ledger transaction that hit a nominal code in a range, with source documents, deep links and a running total — reconciled against the trial balance. |
+| `search_transactions` | Free-text search across ledger transactions with date, amount, bank account and nominal code filters. |
+| `list_records` | Generic list endpoint for 35 other read-only resources (banking, documents, contacts, projects, tax returns, assets, payroll, time). |
+| `get_record` | Full detail of a single record by resource and id. |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Other commands
 
-## License
+```sh
+php artisan freeagent:status       # auth state + connected company
+php artisan freeagent:clear-cache  # drop cached API responses
+php artisan mcp:inspector freeagent # debug the server interactively
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Responses are cached in the database (an hour for reports and reference data, 15 minutes
+for transactions), so restarting the MCP client doesn't burn through FreeAgent's rate
+limits (120 requests/minute, 3,600/hour).

@@ -29,12 +29,10 @@ class FreeAgentAuthCommand extends Command
         $this->line('After approving, your browser will be redirected to '.config('freeagent.redirect_uri').'.');
         $this->line('The page may fail to load — that is fine, the code is in the address bar.');
 
-        $callback = $this->ask('Paste the full URL you were redirected to (or just the code)');
-
-        $code = $this->extractCode($callback);
+        $code = $this->askForCode();
 
         if (blank($code)) {
-            $this->error('Could not find an authorization code in that input.');
+            $this->error('Could not find an authorization code. Run `php artisan freeagent:auth` to try again.');
 
             return self::FAILURE;
         }
@@ -57,10 +55,33 @@ class FreeAgentAuthCommand extends Command
         return self::SUCCESS;
     }
 
-    private function extractCode(?string $input): ?string
+    private function askForCode(): ?string
     {
-        $input = trim((string) $input);
+        for ($attempts = 3; $attempts > 0; $attempts--) {
+            $input = trim((string) $this->ask('Paste the full URL you were redirected to (or just the code)'));
 
+            if (str_contains($input, 'app_approvals')) {
+                $this->warn('That is the approval page, not the redirect. Click "Approve" on that page first —');
+                $this->warn('your browser will then land on '.config('freeagent.redirect_uri').'/?code=... (the page may fail to load).');
+                $this->warn('Copy that URL from the address bar and paste it here.');
+
+                continue;
+            }
+
+            $code = $this->extractCode($input);
+
+            if (filled($code)) {
+                return $code;
+            }
+
+            $this->warn('No authorization code in that input. Expected a URL like '.config('freeagent.redirect_uri').'/?code=... or the code on its own.');
+        }
+
+        return null;
+    }
+
+    private function extractCode(string $input): ?string
+    {
         if (! str_contains($input, '://')) {
             return $input ?: null;
         }

@@ -30,15 +30,18 @@ it in a Docker container instead.
     php artisan migrate
     ```
 
-2. Register an OAuth app on the [FreeAgent Developer Dashboard](https://dev.freeagent.com)
-   (any redirect URI is fine — `http://localhost` is the default here), then add the keys
-   to `.env`:
+2. Register an OAuth app on the [FreeAgent Developer Dashboard](https://dev.freeagent.com),
+   giving it `http://localhost` as a redirect URI — FreeAgent only accepts redirect URIs
+   that exactly match one registered on the app. Then add the keys to `.env`:
 
     ```dotenv
     FREEAGENT_CLIENT_ID=your-client-id
     FREEAGENT_CLIENT_SECRET=your-client-secret
     FREEAGENT_SANDBOX=false
     ```
+
+    If your app already has a different redirect URI registered, set
+    `FREEAGENT_REDIRECT_URI` to that value instead of registering a new one.
 
 3. Authenticate:
 

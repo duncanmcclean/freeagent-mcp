@@ -74,6 +74,30 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
 }
 ```
 
+## Claude Code
+
+Add the server from any project (`--scope user` makes it available everywhere, drop it
+to register for the current project only):
+
+```sh
+claude mcp add freeagent --scope user -- php /absolute/path/to/freeagent-mcp/artisan mcp:start freeagent
+```
+
+Or add it to a project's `.mcp.json` by hand:
+
+```json
+{
+    "mcpServers": {
+        "freeagent": {
+            "command": "php",
+            "args": ["/absolute/path/to/freeagent-mcp/artisan", "mcp:start", "freeagent"]
+        }
+    }
+}
+```
+
+Check it's connected with `/mcp` inside a session.
+
 ## ChatGPT desktop app
 
 Add to `~/.codex/config.toml` (or via Settings → MCP servers → Add server → STDIO):
